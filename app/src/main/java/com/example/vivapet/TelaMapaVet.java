@@ -1,6 +1,7 @@
 package com.example.vivapet;
 
 import android.Manifest;
+import android.content.Intent; // IMPORT ADICIONADO PARA O CHAT
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.os.Bundle;
@@ -29,15 +30,15 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.util.HashMap; // IMPORT ADICIONADO
-import java.util.Map;     // IMPORT ADICIONADO
+import java.util.HashMap;
+import java.util.Map;
 
 public class TelaMapaVet extends AppCompatActivity implements OnMapReadyCallback {
 
     private GoogleMap mMap;
     private FusedLocationProviderClient fusedLocationClient;
     private static final int LOCATION_REQUEST_CODE = 100;
-    private static final String API_KEY = "AIzaSyAL44wTZo07QCuqGIHRl-o2_FUUNR2jVCY";
+    private static final String API_KEY = "AIzaSyAL44wTZo07QCuqGIHRl-o2_FUUNR2jVCY"; // Lembre-se de não subir essa chave no GitHub em repositórios públicos!
 
     private LatLng ultimaPosicaoBuscada;
 
@@ -207,12 +208,21 @@ public class TelaMapaVet extends AppCompatActivity implements OnMapReadyCallback
                                 horariosText.append("Horário de funcionamento não informado.");
                             }
 
+                            // --- INÍCIO DA MODIFICAÇÃO DO BOTÃO FALE CONOSCO ---
                             new AlertDialog.Builder(TelaMapaVet.this)
                                     .setTitle(nome)
                                     .setMessage("📞 Telefone:\n" + telefone + "\n\n⏰ Horários:\n" + horariosText.toString())
-                                    .setPositiveButton("Fechar", (dialog, which) -> dialog.dismiss())
+                                    .setPositiveButton("FALE CONOSCO", (dialog, which) -> {
+                                        // Abre a ChatActivity passando o nome da clínica atual
+                                        Intent intent = new Intent(TelaMapaVet.this, ChatActivity.class);
+                                        intent.putExtra("NOME_PETSHOP", nome);
+                                        startActivity(intent);
+                                    })
+                                    // Alterado para NeutralButton para forçar o botão a ficar na esquerda
+                                    .setNeutralButton("FECHAR", (dialog, which) -> dialog.dismiss())
                                     .setCancelable(true)
                                     .show();
+                            // --- FIM DA MODIFICAÇÃO ---
                         }
                     } catch (JSONException e) {
                         e.printStackTrace();

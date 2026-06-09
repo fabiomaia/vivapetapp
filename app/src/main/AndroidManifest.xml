@@ -16,6 +16,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.VivaPet"
         tools:targetApi="31">
+
         <activity
             android:name=".Meu_Perfil"
             android:exported="false" />
@@ -49,14 +50,19 @@
         <activity
             android:name=".TelaGerUsuariosActivity"
             android:exported="false" />
-        <activity android:name=".TelaCampanhasActivity"
+        <activity
+            android:name=".TelaCampanhasActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ChatActivity"
+            android:exported="false" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
